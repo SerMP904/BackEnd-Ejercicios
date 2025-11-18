@@ -9,21 +9,21 @@ import "./style.css";
 // res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
 const app = document.querySelector("#app");
-const button = document.createElement("button");
+const button = document.querySelector("#submit");
+console.log(button)
 button.className = "boton";
 button.textContent = "peticion";
 
-app.appendChild(button);
-
 function login(){
-  const formEmail = querySelector("#emailInput")
-  const formPassword = querySelector("#passwordInput")
-
+  const formEmail = document.querySelector("#emailInput")
+  const formPassword = document.querySelector("#passwordInput")
+  console.log(formEmail.value, formPassword.value)
   return formEmail.value, formPassword.value
 }
 
 button.addEventListener("click", () => {
   llamada();
+  const usuario = login();
   console.log("llamada");
 });
 
