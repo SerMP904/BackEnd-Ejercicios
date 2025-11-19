@@ -17,13 +17,11 @@ button.textContent = "peticion";
 function login(){
   const formEmail = document.querySelector("#emailInput")
   const formPassword = document.querySelector("#passwordInput")
-  console.log(formEmail.value, formPassword.value)
   return formEmail.value, formPassword.value
 }
 
 button.addEventListener("click", () => {
   llamada();
-  const usuario = login();
   console.log("llamada");
 });
 
