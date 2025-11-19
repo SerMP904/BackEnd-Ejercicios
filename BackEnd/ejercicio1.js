@@ -41,6 +41,11 @@ const server = http.createServer((req, res) =>{
     res.setHeader("Access-Control-Allow-Methods", "GET");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
+    if (req.methond === "OPTIONS") {
+        res.writeHead(204);
+        return res.end();
+       }
+
    if (req.method === "GET" && req.url === "/"){
     res.writeHead(200, {"Content-type": "text/plain"});
     res.end("Bienvenido a mi primer servidor.")
@@ -71,13 +76,38 @@ const server = http.createServer((req, res) =>{
     res.end(JSON.stringify(horatotal))
    } else if (req.method === "GET" && req.url === "/login"){
     res.writeHead(200, {"Content-type": "text/plain"});
-    const user = {name, email, pass, role}
+    const user = {name: "name", email, pass, role}
     res.end(JSON.stringify(user))
-   } else {
+   } else if (req.method === "POST" && req.url === "/login"){
+    let body = ""/*
+    req.on("data", (info) => {
+        body += info.toString();
+    })
+    req.on("end", ()=>{
+        const { email, password } = JSON.parse(body)
+
+        const usuario = usuarios.find( (u=> u.email === email, u.password === password )
+    }) if (!usuario){
+        res.writeHead(200, {"Content-type":"application/json"})
+        return res.end(JSON.stringify({
+            status: "failed",
+            message: "No hay usuario"
+        }))}
+    }
+     if (usuario.role !== "admin"){
+        res.writeHead(200, {"Content-type":"application/json"})
+        return res.end(JSON.stringify({
+            status: "failed",
+            message: "No tiene privilegios"
+        }))*/
+    } else {
     res.writeHead(404, {"Content-type": "text/plain"});
     res.end("No se ha encontrado la ruta")
    }
 })
+
+
+
 
 server.listen(3000,()=>{
     
@@ -85,4 +115,3 @@ server.listen(3000,()=>{
 })
 
 
- 

@@ -55,3 +55,19 @@ Si no coinciden, devolver mensaje de email o contraseña invalidos.
  
 */
  
+const form = document.querySelector("form") // rellenar
+
+form.addEventListener("submit", (e) =>{
+  e.preventDefault();
+
+})
+
+export function showData(data){
+  const resElement = document.querySelector("#response")
+  resElement.textContent = ""
+
+  const responseCont = document.createElement("div")
+  responseCont.className=""
+}
+
+
